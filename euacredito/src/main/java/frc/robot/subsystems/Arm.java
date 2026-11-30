@@ -9,6 +9,7 @@ import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 
+import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
@@ -17,23 +18,32 @@ import frc.robot.Constants;
 public class Arm extends SubsystemBase{
     public final SparkMax armmotor = new SparkMax(Constants.MotoresConstants.motorangulo ,MotorType.kBrushless);
     public final RelativeEncoder armEncoder;
+    double setpoint = 0; boolean manual = false;
     public final PIDController PID = new PIDController(
         Constants.Arm.KpArmPID, 
       Constants.Arm.KiArmPID, 
     Constants.Arm.KdArmPID
     );
     public Arm (){
+        armEncoder = armmotor.getEncoder();
         PID.setTolerance(Constants.Arm.PIDtolerance);
+        setpoint = armEncoder.getPosition();
 
         SparkMaxConfig arm = new SparkMaxConfig();
         arm.idleMode(IdleMode.kBrake);
         armmotor.configure(arm ,ResetMode.kResetSafeParameters ,PersistMode.kPersistParameters);
-        armEncoder = armmotor.getEncoder();
 
     }
 
     public void setvelarm(double vel){
-    armmotor.set(vel);
+   if (Math.abs(vel) > 0.001) {
+        manual = true;
+        armmotor.set(vel);
+    } else if (manual) {
+        manual = false;
+        setpoint = armEncoder.getPosition();
+        PID.reset();
+    }
     }
 
     public double pegarposicao(){
@@ -41,10 +51,14 @@ public class Arm extends SubsystemBase{
     }
       @Override
   public void periodic() {
-    armmotor.set(PID.calculate(armEncoder.getPosition(), 0));
+    if(!manual){
+      double out = PID.calculate(armEncoder.getPosition(), setpoint);
+      out = MathUtil.clamp(out, -0.5, 0.5);
+      armmotor.set(out);
+    }
     SmartDashboard.putNumber("encoder posição: ", pegarposicao());
     SmartDashboard.putNumber("taxa de erro pid: ", PID.getError());
-    
+    SmartDashboard.putNumber("setpoint", setpoint);
   }
 
 }

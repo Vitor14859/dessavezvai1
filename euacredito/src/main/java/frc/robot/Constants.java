@@ -24,7 +24,7 @@ public final class Constants {
 
   public static class AutoConstants{
     public static final double distanciaAlvo =-1.0;
-    public static final double velocidade = 0.5;
+    public static final double velocidade = 0.2;
 }
 
   public static class DigitalInput{
@@ -33,9 +33,10 @@ public final class Constants {
 
   public static class Arm{
     public static final double PIDtolerance = 1;
-    public static final double KpArmPID = 0.0001;
-    public static final double KiArmPID = 0;
-    public static final double KdArmPID = 0;
+    public static final double KpArmPID = 0.08;
+    public static final double KiArmPID = 0.004;
+    public static final double KdArmPID = 0.004;
+    public static final double objetivoPID = 30;
   }
 
 }

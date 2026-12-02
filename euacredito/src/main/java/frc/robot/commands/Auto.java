@@ -24,7 +24,7 @@ public class Auto extends Command {
 
   @Override
   public void execute() {
- if (encoder.takeDistance() > Constants.AutoConstants.distanciaAlvo) {
+ if (encoder.takeDistance() >= Constants.AutoConstants.distanciaAlvo) {
       drive.drive(Constants.AutoConstants.velocidade, Constants.AutoConstants.velocidade);
     } else {
       drive.drive(0, 0);

@@ -34,7 +34,6 @@ public class locomo extends Command {
     A = Sim.getRawButton(1);
     B = Sim.getRawButton(2);
     C = Sim.getRawButton(3);
-    D = Sim.getRawButton(4);
 
     
     eixoEx = Sim.getRawAxis(0); 
@@ -65,12 +64,7 @@ calculos.caulculoesq();
 calculos.caulculodir();
 Drive.drive(Calculos.ve, Calculos.vd);
 dashboard();
-  
-    calculos.botoes();
-    calculos.caulculoesq();
-    calculos.caulculodir();
-    Drive.drive(Calculos.ve, Calculos.vd);
-    dashboard();
+
   }
   
   public void dashboard(){
@@ -85,7 +79,7 @@ dashboard();
       SmartDashboard.putNumber("velocidade direita", Calculos.vd);
       SmartDashboard.putNumber("arm vel", Calculos.armvel);
       SmartDashboard.putNumber("garra vel", Calculos.garravel);
-      SmartDashboard.putBoolean("infra locomoção",infraVermelho.VerificarEstado());
+      SmartDashboard.putBoolean("infra locomocao",infraVermelho.VerificarEstado());
     }
    
   

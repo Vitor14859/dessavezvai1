@@ -29,6 +29,6 @@ public class encoder extends SubsystemBase {
 
   @Override
   public void periodic() {
-    SmartDashboard.putNumber("encoder distancia percorida: ", takeDistance());
+    SmartDashboard.putNumber("encoder distancia percorida: ", auto.getDistance());
   }
 }

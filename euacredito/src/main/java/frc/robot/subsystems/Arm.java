@@ -14,6 +14,7 @@ import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
+import frc.robot.commands.Armcontrol;
 
 public class Arm extends SubsystemBase{
     public final SparkMax armmotor = new SparkMax(Constants.MotoresConstants.motorangulo ,MotorType.kBrushless);
@@ -56,9 +57,16 @@ public class Arm extends SubsystemBase{
       out = MathUtil.clamp(out, -0.5, 0.5);
       armmotor.set(out);
     }
+    else if(Armcontrol.botaoD == true) {
+      double Value = PID.calculate(armEncoder.getPosition(), Constants.Arm.objetivoPID);
+     Value =  MathUtil.clamp(Value, -0.5, 0.5);
+     armmotor.set(Value);
+     }
     SmartDashboard.putNumber("encoder posição: ", pegarposicao());
     SmartDashboard.putNumber("taxa de erro pid: ", PID.getError());
     SmartDashboard.putNumber("setpoint", setpoint);
   }
 
+  public void PIDfuncionar(){
+  }
 }

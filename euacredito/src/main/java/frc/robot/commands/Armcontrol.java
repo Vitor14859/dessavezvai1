@@ -9,6 +9,7 @@ public class Armcontrol extends Command{
     public final Calculos calculos = new Calculos();
     public final Arm arm;
     public final Joystick Sim;
+    public static boolean botaoD;
     public static double tigreD, tigreE;
 
 
@@ -23,6 +24,7 @@ public class Armcontrol extends Command{
     tigreD = Sim.getRawAxis(3);
     tigreE = Sim.getRawAxis(2);
     tigreE *= -1;
+    botaoD = Sim.getRawButton(4);
     }
     
 

@@ -7,23 +7,23 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 public class InfraVermelho extends SubsystemBase {
  DigitalInput raiva = new DigitalInput(0);
 
- public static boolean funcionando;
+ public static boolean obstaculo;
   public InfraVermelho(){
 
   }
 
   public boolean VerificarEstado(){
-   return raiva.get();
+   return !raiva.get();
   }
 
   public void ParadaDeSeguranca() {
-    funcionando = VerificarEstado();
+    obstaculo = VerificarEstado();
   }
 
    @Override
   public void periodic() {
     ParadaDeSeguranca();
-    SmartDashboard.putBoolean("Estado infravermelho", funcionando);
+    SmartDashboard.putBoolean("Estado infravermelho", obstaculo);
   }
 }
 

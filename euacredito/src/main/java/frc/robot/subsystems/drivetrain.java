@@ -31,7 +31,7 @@ public class drivetrain extends SubsystemBase{
       emotor1.configure(e2,ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     }
     public void drive(double leftvel, double rigthvel) {
-    if (InfraVermelho.funcionando) {
+    if (InfraVermelho.obstaculo) {
     leftvel = Math.min(leftvel, 0);
     rigthvel = Math.min(rigthvel, 0);
     }

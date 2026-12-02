@@ -33,9 +33,9 @@ public final class Constants {
 
   public static class Arm{
     public static final double PIDtolerance = 1;
-    public static final double KpArmPID = 0.08;
-    public static final double KiArmPID = 0.004;
-    public static final double KdArmPID = 0.004;
+    public static final double KpArmPID = 0.03;
+    public static final double KiArmPID = 0.003;
+    public static final double KdArmPID = 0.003;
     public static final double objetivoPID = 30;
   }
 

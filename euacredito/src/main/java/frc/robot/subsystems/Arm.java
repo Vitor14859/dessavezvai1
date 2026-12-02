@@ -11,10 +11,10 @@ import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.controller.PIDController;
+import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
-import frc.robot.commands.Armcontrol;
 
 public class Arm extends SubsystemBase{
     public final SparkMax armmotor = new SparkMax(Constants.MotoresConstants.motorangulo ,MotorType.kBrushless);
@@ -52,21 +52,23 @@ public class Arm extends SubsystemBase{
     }
       @Override
   public void periodic() {
-    if(!manual){
-      double out = PID.calculate(armEncoder.getPosition(), setpoint);
-      out = MathUtil.clamp(out, -0.5, 0.5);
-      armmotor.set(out);
+  if (DriverStation.isDisabled()) {
+        setpoint = armEncoder.getPosition();
+        PID.reset();
+
+    } else if (!manual) {
+        double out = PID.calculate(armEncoder.getPosition(), setpoint);
+        out = MathUtil.clamp(out, -0.4, 0.8);
+        armmotor.set(out);
     }
-    else if(Armcontrol.botaoD == true) {
-      double Value = PID.calculate(armEncoder.getPosition(), Constants.Arm.objetivoPID);
-     Value =  MathUtil.clamp(Value, -0.5, 0.5);
-     armmotor.set(Value);
-     }
     SmartDashboard.putNumber("encoder posição: ", pegarposicao());
     SmartDashboard.putNumber("taxa de erro pid: ", PID.getError());
     SmartDashboard.putNumber("setpoint", setpoint);
+    
   }
-
-  public void PIDfuncionar(){
-  }
+  public void irParaObjetivo() {
+    if (!manual) {
+        setpoint = Constants.Arm.objetivoPID;
+    }
+}
 }

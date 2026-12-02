@@ -131,25 +131,24 @@ public class Calculos {
 
    public void ArmAngle(){
      if (Armcontrol.tigreD > Constants.OperatorConstants.dz){
-      armvel = Armcontrol.tigreD;
+      armvel = (Armcontrol.tigreD * 0.5);
     }
      else if(Armcontrol.tigreE < -Constants.OperatorConstants.dz){
-      armvel = Armcontrol.tigreE;
+      armvel = (Armcontrol.tigreE * 0.2);
     }
     else{
       armvel = 0;
       armvel = 0;
     }
 
-    armvel *= 0.2;
    }
 
    public void garraON(){
     if (GarraControl.L2){
-      garravel = -1;
+      garravel = -0.5;
     }
     else if (GarraControl.R2){
-      garravel = 1;
+      garravel = 0.5;
     }
     else {
       garravel = 0;

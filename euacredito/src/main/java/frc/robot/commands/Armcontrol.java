@@ -33,7 +33,9 @@ public class Armcontrol extends Command{
     objetos();
     calculos.ArmAngle();
     arm.setvelarm(Calculos.armvel);
-    
+    if(botaoD){
+      arm.irParaObjetivo();
+    }
   }
 
     @Override
@@ -43,7 +45,7 @@ public class Armcontrol extends Command{
     
   @Override
   public void end(boolean interrupted) {
-
+    arm.setvelarm(0);
   }
 
   @Override

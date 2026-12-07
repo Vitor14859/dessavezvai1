@@ -39,4 +39,7 @@ public final class Constants {
     public static final double objetivoPID = 30;
   }
 
+  public static class fisheye{
+    public static final int cameraUSB = 0;
+  }
 }

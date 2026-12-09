@@ -33,10 +33,15 @@ public final class Constants {
 
   public static class Arm{
     public static final double PIDtolerance = 1;
-    public static final double KpArmPID = 0.03;
-    public static final double KiArmPID = 0.003;
-    public static final double KdArmPID = 0.003;
+    public static final double KpArmPID = 0.0;
+    public static final double KiArmPID = 0.0;
+    public static final double KdArmPID = 0.0;
     public static final double objetivoPID = 30;
+    public static final double feedforwardKs = 0;
+    public static final double feedforwardKg = 0.05;
+    public static final double feedforwardKv = 0;
+    public static final double Reducao = 144.0;
+    public static final double anguloInicial = Math.toRadians(85);
   }
 
   public static class fisheye{

@@ -138,7 +138,6 @@ public class Calculos {
     }
     else{
       armvel = 0;
-      armvel = 0;
     }
 
    }

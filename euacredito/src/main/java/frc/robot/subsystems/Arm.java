@@ -10,6 +10,7 @@ import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 
 import edu.wpi.first.math.MathUtil;
+import edu.wpi.first.math.controller.ArmFeedforward;
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -20,6 +21,11 @@ public class Arm extends SubsystemBase{
     public final SparkMax armmotor = new SparkMax(Constants.MotoresConstants.motorangulo ,MotorType.kBrushless);
     public final RelativeEncoder armEncoder;
     double setpoint = 0; boolean manual = false;
+    public final ArmFeedforward feedforward = new ArmFeedforward(
+        Constants.Arm.feedforwardKs, 
+      Constants.Arm.feedforwardKg, 
+     Constants.Arm.feedforwardKv
+    );
     public final PIDController PID = new PIDController(
         Constants.Arm.KpArmPID, 
       Constants.Arm.KiArmPID, 
@@ -57,18 +63,25 @@ public class Arm extends SubsystemBase{
         PID.reset();
 
     } else if (!manual) {
-        double out = PID.calculate(armEncoder.getPosition(), setpoint);
-        out = MathUtil.clamp(out, -0.4, 0.8);
-        armmotor.set(out);
+    double pid = PID.calculate(armEncoder.getPosition(), setpoint);
+    pid = MathUtil.clamp(pid, -0.5, 0.5);
+    double gravidade = feedforward.calculate(pegarAngulo(), 0);
+    armmotor.setVoltage(pid * 12.0 + gravidade);
+
     }
     SmartDashboard.putNumber("encoder posição: ", pegarposicao());
     SmartDashboard.putNumber("taxa de erro pid: ", PID.getError());
     SmartDashboard.putNumber("setpoint", setpoint);
-    
+    SmartDashboard.putNumber("angulo (graus)", Math.toDegrees(pegarAngulo()));
   }
   public void irParaObjetivo() {
     if (!manual) {
         setpoint = Constants.Arm.objetivoPID;
     }
+}
+
+public double pegarAngulo() {
+    return armEncoder.getPosition() / Constants.Arm.Reducao * 2 * Math.PI
+     + Constants.Arm.anguloInicial;
 }
 }
